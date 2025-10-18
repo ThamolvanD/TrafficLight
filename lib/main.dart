@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
 }*/
 
 
-import 'package:flutter/material.dart' hide Card;
+/*import 'package:flutter/material.dart' hide Card;
 import 'package:moblie/page/card.dart';
 
 void main() {
@@ -46,6 +46,49 @@ class MyApp extends StatelessWidget {
       title: 'Custom Widget Example',
       theme: ThemeData(primarySwatch: Colors.blue),
       home: const Card(),
+    );
+  }
+}*/
+
+// main.dart
+
+import 'package:flutter/material.dart';
+import 'package:moblie/page/traffic_light_widget.dart'; 
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Traffic Light Demo',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
+      ),
+      home: const TrafficLightScreen(),
+    );
+  }
+}
+
+class TrafficLightScreen extends StatelessWidget {
+  const TrafficLightScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('TrafficLight'),
+        backgroundColor: const Color.fromARGB(255, 166, 33, 243),
+        foregroundColor: Colors.white,
+      ),
+      body: const Center(
+        child: TrafficLightWidget(),
+      ),
     );
   }
 }
